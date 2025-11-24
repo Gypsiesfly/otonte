@@ -10,6 +10,8 @@ import { Folder, Twitter } from "lucide-react"
 import Image from "next/image"
 import SoundTogglePopup from "@/components/SoundTogglePopup"
 
+import { projects } from "@/lib/projects"
+
 export default function Portfolio() {
   const [activeTab, setActiveTab] = useState("tech")
   const [stripeColor, setStripeColor] = useState("#3B82F6")
@@ -24,6 +26,26 @@ export default function Portfolio() {
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [animatedTexts, setAnimatedTexts] = useState<Set<number>>(new Set())
   const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  const getGridClass = (index: number) => {
+    // Pattern: Tall, Normal, Normal, Normal, Normal, Wide, Normal...
+    const pattern = [
+      "md:col-span-1 md:row-span-2 h-[600px]", // 0: Tall
+      "md:col-span-1 md:row-span-1 h-[290px]", // 1
+      "md:col-span-1 md:row-span-1 h-[290px]", // 2
+      "md:col-span-1 md:row-span-1 h-[290px]", // 3
+      "md:col-span-1 md:row-span-1 h-[290px]", // 4
+      "md:col-span-2 md:row-span-1 h-[300px]", // 5: Wide
+      "md:col-span-1 md:row-span-1 h-[300px]", // 6
+      "md:col-span-1 md:row-span-1 h-[300px]", // 7
+      "md:col-span-1 md:row-span-1 h-[300px]", // 8
+      "md:col-span-1 md:row-span-1 h-[300px]", // 9
+      "md:col-span-1 md:row-span-1 h-[300px]", // 10
+      "md:col-span-1 md:row-span-1 h-[300px]", // 11
+      "md:col-span-2 md:row-span-1 h-[300px]", // 12: Wide
+    ]
+    return pattern[index % pattern.length]
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -150,16 +172,14 @@ export default function Portfolio() {
     { name: "Elementor", src: "/images/elementor-icon.svg" },
   ]
 
-  const portfolioItems = [
-    { name: "Serendpt", folder: true },
-    { name: "Harpar", folder: true },
-    { name: "Gramtickets", folder: true },
-    { name: "Ngballerz", folder: true },
-    { name: "SA4interiors", folder: true },
-    { name: "Ecollonhomes", folder: true },
-    { name: "LegalX", folder: true },
-    { name: "BlackCo-op", folder: true },
-  ]
+  const portfolioItems = projects.map((project, index) => ({
+    id: project.id,
+    name: project.name,
+    category: project.category,
+    image: project.coverImage,
+    className: getGridClass(index),
+    href: `/portfolio/${project.slug}`,
+  }))
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -414,57 +434,43 @@ export default function Portfolio() {
           Some jobs finished by me
         </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[auto]">
           {portfolioItems.map((item) => (
             <Link
-              key={item.name}
-              href={`/portfolio/${item.name.toLowerCase()}`}
-              className="flex flex-col items-center gap-2 md:gap-3 group cursor-pointer relative"
-              onMouseEnter={() => {
-                setHoveredFolder(item.name)
-                setCurrentImageIndex(0)
-              }}
-              onMouseLeave={() => setHoveredFolder(null)}
-              onMouseMove={handleMouseMove}
-            >
-              {hoveredFolder === item.name && (
-                <div
-                  className="absolute z-10 pointer-events-none transition-all duration-500 ease-out"
-                  style={{
-                    left: `${mousePosition.x}px`,
-                    top: `${mousePosition.y}px`,
-                    transform: "translate(-50%, -50%)",
-                    opacity: overlayVisible ? 1 : 0,
-                    scale: overlayVisible ? "1" : "0.95",
-                  }}
-                >
-                  <div className="relative w-32 h-32 md:w-48 md:h-48 bg-black/10 backdrop-blur-sm border border-black/20 overflow-hidden transition-transform duration-100 ease-out">
-                    <Image
-                      src={`/portfolio-project.png?key=u7o9z&height=200&width=200&query=portfolio project ${currentImageIndex + 1}`}
-                      alt={`${item.name} preview ${currentImageIndex + 1}`}
-                      fill
-                      className="object-cover transition-opacity duration-300"
-                    />
-                    <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full">
-                      {[0, 1, 2].map((index) => (
-                        <div
-                          key={index}
-                          className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                            currentImageIndex === index ? "bg-white w-4" : "bg-white/50"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              key={item.id}
+              href={item.href}
+              className={cn(
+                "group relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-lg",
+                item.className
               )}
-
-              <Folder
-                className="w-12 h-12 md:w-16 md:h-16 transition-colors duration-100"
-                strokeWidth={1.5}
-                style={{ color: hoveredFolder === item.name ? folderIconColor : "#000000" }}
-              />
-              <span className="font-mono text-xs md:text-sm text-center">{item.name}</span>
+            >
+              <div className="relative w-full h-full bg-neutral-100">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-4">
+                  <h3 className="font-serif text-2xl md:text-3xl mb-2">{item.name}</h3>
+                  {item.category && (
+                     <span className="font-mono text-sm md:text-base bg-black/50 px-3 py-1 rounded-full">
+                       {item.category}
+                     </span>
+                   )}
+                </div>
+                {item.name === "EshcolCity" && (
+                  <div className="absolute bottom-4 left-4 text-white z-20">
+                    <h3 className="font-serif text-2xl">{item.name}</h3>
+                    <p className="text-sm bg-blue-600 inline-block px-2 py-0.5 rounded-sm mt-1">The best realtor app out there</p>
+                  </div>
+                )}
+                {item.name === "Black Co-op" && item.className.includes("col-span-1 md:row-span-2") && (
+                  <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gray-700 rounded-full overflow-hidden">
+                    <div className="h-full w-1/2 bg-yellow-500" />
+                  </div>
+                )}
+              </div>
             </Link>
           ))}
         </div>
