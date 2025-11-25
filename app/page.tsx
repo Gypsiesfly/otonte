@@ -160,7 +160,7 @@ export default function Portfolio() {
   const tabs = [
     { id: "tech", number: "1", label: "tech", href: "/", color: "bg-white text-black" },
     { id: "music", number: "2", label: "music", href: "/music", color: "bg-[#3B82F6] text-white" },
-    { id: "film", number: "3", label: "film", href: "/film", color: "bg-[#FFC03A] text-black" },
+    { id: "books", number: "3", label: "books", href: "/books", color: "bg-[#FFC03A] text-black" },
   ]
 
   const stackLogos = [
@@ -255,8 +255,8 @@ export default function Portfolio() {
       </div>
 
       <section className="relative">
-        <div className="max-w-7xl mx-auto pl-4 md:pl-8 pr-4 md:pr-8 lg:pr-0 relative z-20">
-          <div className="border border-black p-6 md:p-12 grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-2 items-center md:items-center lg:items-center -mt-[1px] border-r lg:border-r-0">
+        <div className="max-w-7xl mx-auto pl-4 md:pl-8 pr-4 md:pr-8 relative z-20">
+          <div className="border border-black p-6 md:p-12 grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-2 items-center md:items-center lg:items-center -mt-[1px]">
             <div className="flex items-center justify-center md:justify-center lg:justify-start">
               <pre className="font-mono text-[5px] leading-tight overflow-hidden text-black dark:text-white w-full max-w-xs md:max-w-md h-auto">
 {`@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -428,7 +428,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-16">
+      <section className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-16 portfolio-cursor">
         <h2 className="font-serif text-3xl md:text-5xl text-center mb-3 md:mb-4">My portfolio</h2>
         <p className="text-[#3b82f6] text-lg md:text-xl text-center handwriting mb-8 md:mb-12" data-text-id="2">
           Some jobs finished by me

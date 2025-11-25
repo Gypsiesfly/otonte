@@ -12,14 +12,28 @@ export default function SoundTogglePopup({ onToggle }: SoundTogglePopupProps) {
   const [soundEnabled, setSoundEnabled] = useState(false)
 
   useEffect(() => {
-    // Show popup every time user enters the site
-    setIsOpen(true)
-  }, [])
+    // Check if user has already seen the popup
+    const hasSeenPopup = localStorage.getItem('soundPopupShown')
+    
+    if (!hasSeenPopup) {
+      // Show popup only if user hasn't seen it before
+      setIsOpen(true)
+    } else {
+      // Load saved sound preference
+      const savedPreference = localStorage.getItem('soundEnabled') === 'true'
+      setSoundEnabled(savedPreference)
+      onToggle(savedPreference)
+    }
+  }, [onToggle])
 
   const handleToggle = (enabled: boolean) => {
     setSoundEnabled(enabled)
     onToggle(enabled)
     setIsOpen(false)
+    
+    // Save to localStorage so popup doesn't show again
+    localStorage.setItem('soundPopupShown', 'true')
+    localStorage.setItem('soundEnabled', enabled.toString())
   }
 
   if (!isOpen) return null

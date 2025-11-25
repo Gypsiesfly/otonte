@@ -114,8 +114,8 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    /* Added custom hand cursor for entire site */
-    cursor: url("/images/hand-cursor.svg") 12 12, auto;
+    /* Custom SVG cursor for entire site */
+    cursor: url("/Cursors/Nomal cursor.svg") 0 0, auto;
   }
   body {
     @apply bg-background text-foreground;
@@ -156,4 +156,25 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Portfolio section custom cursor */
+.portfolio-cursor {
+  cursor: url("/Cursors/User cursor.svg") 0 0, auto;
+  transition: cursor 0.3s ease;
+}
+
+.portfolio-cursor * {
+  cursor: url("/Cursors/User cursor.svg") 0 0, auto;
+}
+
+/* Shake animation for password error */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
 }

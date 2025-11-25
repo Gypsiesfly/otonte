@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: "Otonte - Product Designer",
   description: "Portfolio of Otonte, a product designer with five years of design experience",
   generator: "v0.app",
+  icons: {
+    icon: "/SITE ICON.jpg",
+    shortcut: "/SITE ICON.jpg",
+    apple: "/SITE ICON.jpg",
+  },
 }
 
 export default function RootLayout({
